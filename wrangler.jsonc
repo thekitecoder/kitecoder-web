@@ -4,7 +4,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "kitecoder-app",
+	"name": "kitecoder-web",
 	"compatibility_date": "2026-05-10",
 	"compatibility_flags": [
 		"nodejs_compat"
