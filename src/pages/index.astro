@@ -1,5 +1,15 @@
 ---
+const currentBook = {
+	title: "Fundamentals of Software Architecture, 2nd Edition",
+	authors: "Mark Richards, Neal Ford",
+	publisher: "O'Reilly Media, Inc.",
+	currentChapter: 2,
+	totalChapters: 27,
+};
 
+const progressPercent = Math.round(
+	(currentBook.currentChapter / currentBook.totalChapters) * 100,
+);
 ---
 
 <html lang="en">
@@ -9,9 +19,172 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>The Kite Coder</title>
 	</head>
 	<body>
 		<h1>The Kite Coder little place</h1>
+		<div>
+			<p>
+				What is going on here? I want to have some place that I could
+				share a bit of knowledge whenever I feel like. Also I want to
+				learn a bit of web development - so this seems like a good idea.
+			</p>
+			<p>
+				For the first task I want to create a little progress bar on my
+				current read - <b>
+					"Fundamentals of Software Architecture, 2nd Edition"
+				</b>. I will post some notes, maybe a litte review or concerns
+				that I will get during reading. Think of it like a commentary,
+				but one that is a little nerdy and more boring than tik-tok.
+			</p>
+			<p>So... How to make a progress bar in this damn web space?</p>
+			<section class="reading-progress" aria-labelledby="reading-title">
+				<p class="reading-label">Currently reading</p>
+				<h2 id="reading-title">{currentBook.title}</h2>
+				<p class="book-meta">
+					{currentBook.authors} · Published by {currentBook.publisher}
+				</p>
+				<div class="progress-row">
+					<progress
+						value={currentBook.currentChapter}
+						max={currentBook.totalChapters}
+						aria-label={`Reading progress: chapter ${currentBook.currentChapter} of ${currentBook.totalChapters}`}
+					>
+						{progressPercent}%
+					</progress>
+					<span>{progressPercent}%</span>
+				</div>
+				<p class="chapter-count">
+					Chapter {currentBook.currentChapter} of {
+						currentBook.totalChapters
+					}
+				</p>
+			</section>
+			<p>
+				This is the way... For now this progress bar is fixed on a
+				single page. I've done it with help from codex. I wanted the
+				simplest way possible to implement it. And yeah - the job is
+				done. My review:
+			</p>
+			<ul>
+				<li>
+					I will probably move it into some kind of Astro component.
+					Because it looks nice on the page, but it is kind of ugly in
+					the code of the page. Like lots of class/section/div.
+				</li>
+				<li>
+					The styles are in the same document index.astro. That would
+					be nice to refactor also.
+				</li>
+				<li>
+					Another thing I don't like right now - the colors are nice,
+					but they are hardcoded in the styles. I would need to think
+					about something like color schemas - primary/secondary
+					colors, that would be used by widgets.
+				</li>
+			</ul>
+		</div>
 	</body>
 </html>
+
+<style>
+	body {
+		font-family:
+			Inter,
+			ui-sans-serif,
+			system-ui,
+			-apple-system,
+			BlinkMacSystemFont,
+			"Segoe UI",
+			sans-serif;
+		line-height: 1.6;
+		margin: 0;
+		padding: 2rem;
+		color: #1e1b18;
+		background: #fbfaf7;
+	}
+
+	body > * {
+		max-width: 44rem;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.reading-progress {
+		margin: 1.5rem 0;
+		padding: 1rem;
+		border: 1px solid #ddd4c6;
+		border-radius: 8px;
+		background: #fffdfa;
+	}
+
+	.reading-label {
+		margin: 0 0 0.25rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: #705f46;
+	}
+
+	.reading-progress h2 {
+		margin: 0 0 0.25rem;
+		font-size: 1rem;
+		line-height: 1.35;
+	}
+
+	.book-meta {
+		margin: 0 0 0.85rem;
+		color: #625543;
+		font-size: 0.65rem;
+	}
+
+	.progress-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.75rem;
+		align-items: center;
+		font-weight: 700;
+		color: #3a2f21;
+	}
+
+	progress {
+		width: 100%;
+		height: 0.8rem;
+		overflow: hidden;
+		border: 0;
+		border-radius: 999px;
+		background: #ece2d3;
+	}
+
+	progress::-webkit-progress-bar {
+		border-radius: 999px;
+		background: #ece2d3;
+	}
+
+	progress::-webkit-progress-value {
+		border-radius: 999px;
+		background: #8a623a;
+	}
+
+	progress::-moz-progress-bar {
+		border-radius: 999px;
+		background: #8a623a;
+	}
+
+	.chapter-count {
+		margin: 0.5rem 0 0;
+		color: #625543;
+	}
+
+	@media (max-width: 520px) {
+		body {
+			padding: 1.25rem;
+		}
+
+		.progress-row {
+			grid-template-columns: 1fr;
+			gap: 0.35rem;
+		}
+	}
+</style>
