@@ -10,6 +10,68 @@ const currentBook = {
 const progressPercent = Math.round(
 	(currentBook.currentChapter / currentBook.totalChapters) * 100,
 );
+
+const radarQuadrants = [
+	{ id: "techniques", label: "Techniques" },
+	{ id: "tools", label: "Tools" },
+	{ id: "platforms", label: "Platforms" },
+	{ id: "languages-frameworks", label: "Languages & Frameworks" },
+];
+
+const radarRings = [
+	{ id: "adopt", label: "Adopt", radius: 75, color: "#7d5a33" },
+	{ id: "trial", label: "Trial", radius: 145, color: "#8a7048" },
+	{ id: "assess", label: "Assess", radius: 215, color: "#9a7f5a" },
+	{ id: "hold", label: "Hold", radius: 285, color: "#7c7164" },
+];
+
+const radarItems = [
+	{
+		id: "astro",
+		name: "Astro",
+		quadrant: "languages-frameworks",
+		ring: "adopt",
+		x: 59,
+		y: 57,
+		description:
+			"Astro seems like a nice way to build sites for a programmer. I did not like heavy wordpress experience, where everything was a plugin. Here it is easy, I can see everything. Version control is spot on.",
+	},
+	{
+		id: "technology-radar",
+		name: "Technology Radar",
+		quadrant: "tools",
+		ring: "trial",
+		x: 62,
+		y: 35,
+		description:
+			"I will try to make it valid, update it every week or two. This will be tied with 20 minute rule from Fundamentals Of Software Architecture.",
+	},
+	{
+		id: "multithreading",
+		name: "Multithreading",
+		quadrant: "techniques",
+		ring: "adopt",
+		x: 29,
+		y: 34,
+		description:
+			"Well, a must have I think in modern days. Free lunch is over, they said, however I've manage to get a free sandwich from time to time. I did not do any heavy parallel work before, so I feel the need to scrape the surface.",
+	},
+	{
+		id: "phone/social media",
+		name: "Phone usage",
+		quadrant: "Tools",
+		ring: "hold",
+		x: 17,
+		y: 19,
+		description: "I need to stay of my phone more :)",
+	},
+];
+
+const getRadarRing = (ringId: string) =>
+	radarRings.find((ring) => ring.id === ringId);
+
+const getRadarQuadrant = (quadrantId: string) =>
+	radarQuadrants.find((quadrant) => quadrant.id === quadrantId);
 ---
 
 <html lang="en">
@@ -83,6 +145,138 @@ const progressPercent = Math.round(
 					colors, that would be used by widgets.
 				</li>
 			</ul>
+			<section class="technology-radar" aria-labelledby="radar-title">
+				<p class="radar-label">Personal technology radar</p>
+				<h2 id="radar-title">Technology Radar</h2>
+				<p class="radar-intro">
+					Going with the advice from Fundamentals of Software
+					Architecture, I will create such a small visual aid to sort
+					my current interests to get my technical breadth up to a
+					decent level.
+				</p>
+				<div class="radar-layout">
+					<figure class="radar-chart">
+						<svg
+							viewBox="0 0 640 640"
+							role="img"
+							aria-labelledby="radar-svg-title radar-svg-desc"
+						>
+							<title id="radar-svg-title">
+								Technology radar chart
+							</title>
+							<desc id="radar-svg-desc">
+								A circular technology radar with four rings and
+								four quadrants, showing Astro, Technology Radar,
+								and Multithreading.
+							</desc>
+							<circle
+								class="radar-backdrop"
+								cx="320"
+								cy="320"
+								r="300"></circle>
+							{
+								radarRings
+									.slice()
+									.reverse()
+									.map((ring) => (
+										<circle
+											class="radar-ring"
+											cx="320"
+											cy="320"
+											r={ring.radius}
+										/>
+									))
+							}
+							<line
+								class="radar-axis"
+								x1="320"
+								y1="20"
+								x2="320"
+								y2="620"></line>
+							<line
+								class="radar-axis"
+								x1="20"
+								y1="320"
+								x2="620"
+								y2="320"></line>
+							<text class="quadrant-label" x="166" y="68">
+								Techniques
+							</text>
+							<text class="quadrant-label" x="474" y="68">
+								Tools
+							</text>
+							<text class="quadrant-label" x="166" y="592">
+								Platforms
+							</text>
+							<text class="quadrant-label" x="474" y="592">
+								Languages & Frameworks
+							</text>
+							{
+								radarRings.map((ring) => (
+									<text
+										class="ring-label"
+										x="326"
+										y={320 - ring.radius + 18}
+									>
+										{ring.label}
+									</text>
+								))
+							}
+							{
+								radarItems.map((item, index) => {
+									const ring = getRadarRing(item.ring);
+
+									return (
+										<g class="radar-blip">
+											<circle
+												cx={(item.x / 100) * 640}
+												cy={(item.y / 100) * 640}
+												r="16"
+												fill={ring?.color}
+											/>
+											<text
+												x={(item.x / 100) * 640}
+												y={(item.y / 100) * 640 + 5}
+											>
+												{index + 1}
+											</text>
+										</g>
+									);
+								})
+							}
+						</svg>
+					</figure>
+					<ol class="radar-items">
+						{
+							radarItems.map((item) => {
+								const ring = getRadarRing(item.ring);
+								const quadrant = getRadarQuadrant(
+									item.quadrant,
+								);
+
+								return (
+									<li>
+										<div class="radar-item-heading">
+											<h3>{item.name}</h3>
+											<span
+												style={`--ring-color: ${
+													ring?.color ?? "#7d5a33"
+												}`}
+											>
+												{ring?.label}
+											</span>
+										</div>
+										<p class="radar-item-meta">
+											{quadrant?.label}
+										</p>
+										<p>{item.description}</p>
+									</li>
+								);
+							})
+						}
+					</ol>
+				</div>
+			</section>
 		</div>
 	</body>
 </html>
@@ -177,6 +371,148 @@ const progressPercent = Math.round(
 		color: #625543;
 	}
 
+	.technology-radar {
+		margin: 2rem 0;
+		padding: 1rem;
+		border: 1px solid #ddd4c6;
+		border-radius: 8px;
+		background: #fffdfa;
+	}
+
+	.radar-label {
+		margin: 0 0 0.25rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: #705f46;
+	}
+
+	.technology-radar h2 {
+		margin: 0 0 0.45rem;
+		font-size: 1.2rem;
+		line-height: 1.3;
+	}
+
+	.radar-intro {
+		margin: 0 0 1rem;
+		color: #514635;
+	}
+
+	.radar-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(14rem, 0.9fr);
+		gap: 1rem;
+		align-items: start;
+	}
+
+	.radar-chart {
+		margin: 0;
+	}
+
+	.radar-chart svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.radar-backdrop {
+		fill: #fbf4e9;
+		stroke: #cdbfab;
+		stroke-width: 2;
+	}
+
+	.radar-ring {
+		fill: none;
+		stroke: #d8cdbd;
+		stroke-width: 2;
+	}
+
+	.radar-axis {
+		stroke: #cdbfab;
+		stroke-width: 2;
+	}
+
+	.quadrant-label,
+	.ring-label {
+		fill: #625543;
+		font-size: 18px;
+		font-weight: 700;
+		text-anchor: middle;
+	}
+
+	.ring-label {
+		font-size: 14px;
+		font-weight: 600;
+		text-anchor: start;
+	}
+
+	.radar-blip circle {
+		stroke: #fffdfa;
+		stroke-width: 3;
+	}
+
+	.radar-blip text {
+		fill: #fffdfa;
+		font-size: 15px;
+		font-weight: 800;
+		text-anchor: middle;
+	}
+
+	.radar-items {
+		display: grid;
+		gap: 0.75rem;
+		margin: 0;
+		padding-left: 1.35rem;
+	}
+
+	.radar-items li {
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid #eadfce;
+	}
+
+	.radar-items li:last-child {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+
+	.radar-item-heading {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.radar-item-heading h3 {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.35;
+	}
+
+	.radar-item-heading span {
+		padding: 0.1rem 0.45rem;
+		border: 1px solid var(--ring-color);
+		border-radius: 999px;
+		color: var(--ring-color);
+		font-size: 0.72rem;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	.radar-item-meta {
+		margin: 0.1rem 0 0.35rem;
+		color: #705f46;
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+
+	.radar-items p {
+		margin: 0;
+		color: #514635;
+	}
+
 	@media (max-width: 520px) {
 		body {
 			padding: 1.25rem;
@@ -185,6 +521,18 @@ const progressPercent = Math.round(
 		.progress-row {
 			grid-template-columns: 1fr;
 			gap: 0.35rem;
+		}
+
+		.radar-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.quadrant-label {
+			font-size: 16px;
+		}
+
+		.ring-label {
+			font-size: 13px;
 		}
 	}
 </style>
